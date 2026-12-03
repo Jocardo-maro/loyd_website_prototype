@@ -229,3 +229,15 @@ html.arruinar body * {
     height: 100%;
     background: #000;
 }
+
+.informacoes h2 {
+    font-size: calc(clamp(8px, 1.1vw, 22px) * var(--font-scale, 1));
+}
+
+.informacoes p {
+    font-size: calc(clamp(8px, 0.8vw, 16px) * var(--font-scale, 1));
+}
+
+.descricao {
+    font-size: calc(clamp(8px, 0.85vw, 17px) * var(--font-scale, 1));
+}

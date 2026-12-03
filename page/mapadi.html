@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.cdnfonts.com/css/carnivalee-freakshow" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="/losdicon.ico">
+
+    <script src="../java/config.js"></script>
+
+    <link rel="stylesheet" href="../style/di.css">
+    <link rel="stylesheet" href="/style/mapadi.css">
+
+    <title>Mapa - Ilha do Dragão</title>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho-di">
+
+        <h1>
+            <img src="/loyd.png" alt="Loyd" class="loyd">
+            <span>Los Devs</span>
+
+            <p2>© Todos os direitos estão reservados para a equipe Los Devs</p2>
+        </h1>
+
+    </header>
+
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav class="navegacao">
+
+        <button onclick="window.location.href='./premissedi.html'">Premissa</button>
+        <!--<button onclick="window.location.href='./charactersdi.html'">Personagens</button>-->
+        <button>Mapa</button>
+        <button onclick="window.location.href='./groupdi.html'">grupo</button>
+        <!--<button onclick="window.location.href='./socialsdi.html'">sociais</button>-->
+        <button onclick="window.location.href='./configuracoes.html'">configurar</button>
+        <button onclick="window.location.href='./mainsc.html'">sair</button>
+
+    </nav>
+
+
+    <!-- CONTEÚDO DO MAPA -->
+
+    <main class="conteudo-mapa">
+
+        <section class="caixa-mapa">
+
+            <!-- DESCRIÇÃO DO BIOMA -->
+
+            <div class="descricao-bioma">
+
+                <h2 id="nomeBioma"></h2>
+
+                <p id="textoBioma"></p>
+
+            </div>
+
+
+            <!-- MAPA INTERATIVO -->
+
+            <div class="painel-mapa">
+
+                <div class="mapa-interativo" id="mapaInterativo">
+
+                    <!-- IMAGEM BASE -->
+
+                    <img
+                        src="/pageimagdi/mapa.png"
+                        class="mapa-base"
+                        alt="Mapa da ilha"
+                    >
+
+                    <!-- CAMADA GERAL DA ILHA -->
+
+                    <img
+                        src="/pageimagdi/ilha.png"
+                        class="camada-ilha"
+                        alt=""
+                    >
+
+                    <!-- BIOMAS -->
+
+                    <img
+                        src="/pageimagdi/picos.png"
+                        class="camada-bioma"
+                        data-bioma="picos"
+                        alt=""
+                    >
+
+                    <img
+                        src="/pageimagdi/cavernas.png"
+                        class="camada-bioma"
+                        data-bioma="cavernas"
+                        alt=""
+                    >
+
+                    <img
+                        src="/pageimagdi/fungos.png"
+                        class="camada-bioma"
+                        data-bioma="fungos"
+                        alt=""
+                    >
+
+                    <img
+                        src="/pageimagdi/reino.png"
+                        class="camada-bioma"
+                        data-bioma="reino"
+                        alt=""
+                    >
+
+                    <img
+                        src="/pageimagdi/floresta.png"
+                        class="camada-bioma"
+                        data-bioma="floresta"
+                        alt=""
+                    >
+
+                    <img
+                        src="/pageimagdi/selva.png"
+                        class="camada-bioma"
+                        data-bioma="selva"
+                        alt=""
+                    >
+
+                    <img
+                        src="/pageimagdi/praia.png"
+                        class="camada-bioma"
+                        data-bioma="praia"
+                        alt=""
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/java/mapadi.js"></script>
+
+</body>
+</html>

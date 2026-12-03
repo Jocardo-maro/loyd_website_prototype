@@ -119,3 +119,14 @@
 
     margin: 0 auto 70px;
 }
+.creditos-texto h1 {
+    font-size: calc(65px * var(--font-scale, 1));
+}
+
+.creditos-texto h2 {
+    font-size: calc(38px * var(--font-scale, 1));
+}
+
+.creditos-texto p {
+    font-size: calc(30px * var(--font-scale, 1));
+}

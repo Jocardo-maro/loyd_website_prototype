@@ -1,0 +1,255 @@
+
+/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background-color: #17041b;
+    color: #ffffff;
+
+    font-family: "Audiowide", sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    opacity: 1;
+    transition: opacity 0.9s ease;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.login-container {
+    position: relative;
+
+    width: min(440px, 90%);
+    padding: 35px;
+
+    background: rgba(35, 7, 42, 0.96);
+
+    border: 3px solid #eb864b;
+    border-radius: 4px;
+
+    box-shadow: 8px 8px 0 #08020a;
+
+    text-align: center;
+    z-index: 2;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.login-header h1 {
+    font-family: "Press Start 2P", cursive;
+    font-size: 23px;
+
+    color: #eb864b;
+
+    margin: 0 0 25px;
+    line-height: 1.7;
+}
+
+.subtitulo {
+    font-family: "Press Start 2P", cursive;
+    font-size: 9px;
+
+    line-height: 2;
+    color: #ffffff;
+
+    margin-bottom: 35px;
+}
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+
+    text-align: left;
+    gap: 12px;
+}
+
+#loginForm label {
+    font-family: "Press Start 2P", cursive;
+    font-size: 10px;
+
+    color: #eb864b;
+
+    margin-top: 10px;
+}
+
+#loginForm input {
+    width: 100%;
+    padding: 13px;
+
+    background: #17041b;
+    color: white;
+
+    border: 2px solid #693b73;
+    border-radius: 0;
+
+    font-family: "Audiowide", sans-serif;
+    font-size: 13px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#loginForm input:focus {
+    border-color: #eb864b;
+    box-shadow: 0 0 8px rgba(235, 134, 75, 0.35);
+}
+
+#loginForm input::placeholder {
+    color: #987d9d;
+    font-size: 11px;
+}
+
+/* =========================
+   BOTÃO
+========================= */
+
+#loginButton {
+    margin-top: 20px;
+    padding: 16px;
+
+    background: #eb864b;
+    color: #17041b;
+
+    border: 2px solid #eb864b;
+    border-radius: 0;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#loginButton:hover {
+    background: #17041b;
+    color: #eb864b;
+
+    transform: translateY(-2px);
+}
+
+#loginButton:active {
+    transform: translateY(1px);
+}
+
+#loginButton:disabled {
+    opacity: 0.65;
+    cursor: default;
+    transform: none;
+}
+
+/* =========================
+   MENSAGEM
+========================= */
+
+#loginMessage {
+    min-height: 20px;
+
+    margin: 12px 0 0;
+
+    text-align: center;
+
+    font-family: "Audiowide", sans-serif;
+    font-size: 12px;
+
+    color: #ff7777;
+}
+
+/* =========================
+   RODAPÉ
+========================= */
+
+.rodape {
+    margin-top: 30px;
+
+    color: #987d9d;
+
+    font-family: "Press Start 2P", cursive;
+    font-size: 7px;
+}
+
+/* =========================
+   LOYD GUARD
+========================= */
+
+#loydguard {
+    position: fixed;
+
+    right: 25px;
+    bottom: 20px;
+
+    width: auto;
+    height: min(55vh, 480px);
+    max-width: 30vw;
+
+    object-fit: contain;
+    object-position: bottom right;
+
+    pointer-events: none;
+    z-index: 1;
+
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+/* =========================
+   TRANSIÇÃO DE PÁGINA
+========================= */
+
+body.saindo {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 700px) {
+
+    body {
+        align-items: flex-start;
+        padding-top: 7vh;
+    }
+
+    .login-container {
+        padding: 25px;
+    }
+
+    .login-header h1 {
+        font-size: 17px;
+    }
+
+    .subtitulo {
+        font-size: 8px;
+    }
+
+    #loydguard {
+        height: 30vh;
+        max-width: 40vw;
+
+        right: 10px;
+        bottom: 10px;
+    }
+
+}

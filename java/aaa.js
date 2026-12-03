@@ -1,46 +1,216 @@
 
-document.addEventListener("DOMContentLoaded", function() {
+(function () {
 
-    // Verifica se o modo AAA está ativado
-    if (localStorage.getItem("losdevs-aaa") !== "true") {
-        return;
+    "use strict";
+
+    // =========================
+    // CONFIGURAÇÕES
+    // =========================
+
+    const CHAVE_AAA = "losdevs-aaa";
+    const SELETORES = ".botoes button, .aaa-alvo";
+    const PASTA_IMAGENS = "../triplea/";
+
+    let paginaPronta = false;
+    let imagemCentral = null;
+
+    // =========================
+    // TEMA
+    // =========================
+
+    function obterTema() {
+        return document.documentElement.dataset.theme || "night";
     }
 
-    const tema = localStorage.getItem("losdevs-theme") || "night";
+    // =========================
+    // LIMPAR ELEMENTOS ANTIGOS
+    // =========================
 
-    const circulos = tema === "night"
-        ? ["circle1n.png", "circle2n.png", "circle3n.png"]
-        : ["circle1d.png", "circle2d.png", "circle3d.png"];
+    function limparAAA() {
 
-    // Seleciona os botões da página
-    const botoes = document.querySelectorAll("button");
+        document.querySelectorAll(".aaa-circulo").forEach(imagem => {
+            imagem.remove();
+        });
 
-    botoes.forEach(botao => {
+        document.querySelectorAll(".aaa-botao").forEach(elemento => {
+            elemento.classList.remove("aaa-botao");
+        });
 
-        // Evita duplicação
-        if (botao.parentElement.classList.contains("aaa-botao")) {
+        if (imagemCentral) {
+            imagemCentral.remove();
+            imagemCentral = null;
+        }
+
+    }
+
+    // =========================
+    // CÍRCULOS DOS ELEMENTOS
+    // =========================
+
+    function aplicarCirculos() {
+
+        const tema = obterTema();
+        const sufixo = tema === "day" ? "d" : "n";
+
+        const circulos = [
+            `circle1${sufixo}.png`,
+            `circle2${sufixo}.png`,
+            `circle3${sufixo}.png`
+        ];
+
+        const alvos = document.querySelectorAll(SELETORES);
+
+        alvos.forEach(elemento => {
+
+            elemento.classList.add("aaa-botao");
+
+            const sorteio = Math.floor(
+                Math.random() * circulos.length
+            );
+
+            const imagem = document.createElement("img");
+
+            imagem.src = PASTA_IMAGENS + circulos[sorteio];
+            imagem.className = "aaa-circulo";
+            imagem.alt = "";
+            imagem.setAttribute("aria-hidden", "true");
+
+            elemento.appendChild(imagem);
+
+        });
+
+    }
+
+    // =========================
+    // IMAGEM CENTRAL / SPRAYS
+    // =========================
+
+    function aplicarImagemCentral() {
+
+        const tema = obterTema();
+
+        const imagensComuns = tema === "day"
+            ? [
+                "lostmecrapd.png",
+                "smile1d.png",
+                "arrow1d.png"
+            ]
+            : [
+                "lostmecrapn.png",
+                "smile1n.png",
+                "arrow1n.png",
+                "arrow2n.png"
+            ];
+
+        const imagensRaras = [
+            "eye1nd.png",
+            "billynd.png"
+        ];
+
+        // PROBABILIDADES ORIGINAIS PRESERVADAS:
+        // 5 ocorrências de cada imagem comum
+        // 1 ocorrência de cada imagem rara
+
+        const opcoes = [
+            ...imagensComuns,
+            ...imagensComuns,
+            ...imagensComuns,
+            ...imagensComuns,
+            ...imagensComuns,
+            ...imagensRaras
+        ];
+
+        const imagemEscolhida =
+            opcoes[Math.floor(Math.random() * opcoes.length)];
+
+        imagemCentral = document.createElement("img");
+
+        imagemCentral.src = PASTA_IMAGENS + imagemEscolhida;
+        imagemCentral.className = "aaa-central";
+        imagemCentral.alt = "";
+        imagemCentral.setAttribute("aria-hidden", "true");
+
+        document.body.appendChild(imagemCentral);
+
+    }
+
+    // =========================
+    // ATUALIZAR MODO AAA
+    // =========================
+
+    function atualizarAAA() {
+
+        const ativo = localStorage.getItem(CHAVE_AAA) === "true";
+
+        document.documentElement.classList.toggle(
+            "modo-aaa",
+            ativo
+        );
+
+        limparAAA();
+
+        if (!ativo || !paginaPronta) {
             return;
         }
 
-        const moldura = document.createElement("span");
-        moldura.className = "aaa-botao";
+        aplicarCirculos();
+        aplicarImagemCentral();
 
-        botao.parentNode.insertBefore(moldura, botao);
-        moldura.appendChild(botao);
+    }
 
-        const imagem = document.createElement("img");
+    // =========================
+    // INICIALIZAÇÃO
+    // =========================
 
-        imagem.className = "aaa-circulo";
-        imagem.src = new URL(
-            "../triplea/" + circulos[Math.floor(Math.random() * circulos.length)],
-            document.baseURI
-        ).href;
+    function iniciarAAA() {
 
-        imagem.alt = "";
-        imagem.draggable = false;
+        paginaPronta = true;
+        atualizarAAA();
 
-        moldura.appendChild(imagem);
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            iniciarAAA,
+            { once: true }
+        );
+
+    } else {
+
+        iniciarAAA();
+
+    }
+
+    // =========================
+    // OBSERVAR ALTERAÇÕES
+    // =========================
+
+    const observador = new MutationObserver(() => {
+
+        atualizarAAA();
 
     });
 
-});
+    observador.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class", "data-theme"]
+    });
+
+    // Compatibilidade com eventos personalizados
+
+    window.addEventListener("losdevs:aaa-alterado", atualizarAAA);
+    window.addEventListener("losdevs:tema-alterado", atualizarAAA);
+
+    // Atualização caso o estado mude em outra aba
+
+    window.addEventListener("storage", evento => {
+
+        if (evento.key === CHAVE_AAA) {
+            atualizarAAA();
+        }
+
+    });
+
+})();

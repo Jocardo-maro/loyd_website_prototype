@@ -1,0 +1,77 @@
+
+/* =========================
+   MODO AAA GLOBAL
+========================= */
+
+
+/* =========================
+   ELEMENTOS MARCADOS
+========================= */
+
+.aaa-botao {
+
+    position: relative;
+    width: 100%;
+    display: block;
+
+}
+
+
+/* =========================
+   CÍRCULOS
+========================= */
+
+.aaa-circulo {
+
+    position: absolute;
+
+    width: 124%;
+    height: 145%;
+
+    top: -22.5%;
+    left: -12%;
+
+    object-fit: fill;
+
+    pointer-events: none;
+
+    z-index: 5;
+
+}
+
+
+/* =========================
+   IMAGEM CENTRAL
+========================= */
+
+.aaa-central {
+
+    position: fixed;
+
+    width: min(380px, 40vw);
+    height: min(380px, 45vh);
+
+    object-fit: contain;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    pointer-events: none;
+
+    z-index: 2;
+
+}
+
+
+/* =========================
+   MODO DESATIVADO
+========================= */
+
+html:not(.modo-aaa) .aaa-circulo,
+html:not(.modo-aaa) .aaa-central {
+
+    display: none;
+
+}

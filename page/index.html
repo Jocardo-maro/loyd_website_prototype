@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style/style.css">
-     <link rel="icon" type="image/png" href="../losdicon.ico">
+    <link rel="icon" type="image/png" href="../losdicon.ico">
 </head>
 
 <body>
@@ -23,28 +23,42 @@
     <video id="introVideo" playsinline preload="auto">
         <source src="../losdopen.mp4" type="video/mp4">
     </video>
+
     <script>
         const button = document.getElementById("startButton");
         const screen = document.getElementById("startScreen");
         const video = document.getElementById("introVideo");
 
         button.addEventListener("click", async function() {
+
             screen.style.display = "none";
             video.style.display = "block";
 
             try {
+
                 await video.play();
+
             } catch (error) {
+
                 console.error("Erro ao reproduzir vídeo:", error);
+
                 alert("Não foi possível reproduzir o vídeo.");
+
                 video.style.display = "none";
                 screen.style.display = "flex";
+
             }
+
         });
 
+        // Após o vídeo, abrir a tela de login
+
         video.addEventListener("ended", function() {
-            window.location.replace("./mainsc.html");
+
+            window.location.replace("./login.html");
+
         });
+
     </script>
 
 </body>

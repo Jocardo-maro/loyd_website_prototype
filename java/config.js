@@ -17,8 +17,11 @@
     let arruinar = localStorage.getItem("losdevs-arruinar") === "true";
 
     function atualizarFonte() {
+
         document.documentElement.classList.toggle("arruinar", arruinar);
+
         localStorage.setItem("losdevs-arruinar", String(arruinar));
+
     }
 
     atualizarFonte();
@@ -31,8 +34,15 @@
     let modoAAA = localStorage.getItem("losdevs-aaa") === "true";
 
     function atualizarAAA() {
+
         document.documentElement.classList.toggle("modo-aaa", modoAAA);
+
         localStorage.setItem("losdevs-aaa", String(modoAAA));
+
+        window.dispatchEvent(
+            new CustomEvent("losdevs:aaa-alterado")
+        );
+
     }
 
     atualizarAAA();
@@ -54,17 +64,23 @@
             tamanhoLetras + "px"
         );
 
+        document.documentElement.style.setProperty(
+            "--font-scale",
+            tamanhoLetras / 12
+        );
+
         localStorage.setItem(
             "losdevs-tamanho-letras",
             String(tamanhoLetras)
         );
+
     }
 
     atualizarTamanhoLetras();
 
 
     // =========================
-    // TIRAR EFEITO
+    // TIRAR EFEITOS
     // =========================
 
     let tirarEfeito =
@@ -86,6 +102,7 @@
 
     document.addEventListener("DOMContentLoaded", function() {
 
+
         // -------------------------
         // MODO DIA / NOITE
         // -------------------------
@@ -96,12 +113,19 @@
         function atualizarTema() {
 
             document.documentElement.dataset.theme = tema;
+
             localStorage.setItem("losdevs-theme", tema);
 
             if (statusTema) {
+
                 statusTema.textContent =
                     tema === "day" ? "Modo dia" : "Modo noite";
+
             }
+
+            window.dispatchEvent(
+                new CustomEvent("losdevs:tema-alterado")
+            );
 
         }
 
@@ -112,12 +136,15 @@
             botaoTema.addEventListener("click", function() {
 
                 tema = tema === "night" ? "day" : "night";
+
                 atualizarTema();
 
                 if (modoAAA && window.LosDevsTTS) {
+
                     window.LosDevsTTS.falar(
                         tema === "day" ? "dia" : "noite"
                     );
+
                 }
 
             });
@@ -135,15 +162,19 @@
         function atualizarStatusFonte() {
 
             if (statusFonte) {
+
                 statusFonte.textContent = arruinar
                     ? "ARRUINADO"
                     : "Integridade visual restaurada";
+
             }
 
             if (botaoFonte) {
+
                 botaoFonte.textContent = arruinar
                     ? "RESTAURE A DIGNIDADE"
                     : "ARRUINE O SITE";
+
             }
 
         }
@@ -155,13 +186,16 @@
             botaoFonte.addEventListener("click", function() {
 
                 arruinar = !arruinar;
+
                 atualizarFonte();
                 atualizarStatusFonte();
 
                 if (modoAAA && window.LosDevsTTS) {
+
                     window.LosDevsTTS.falar(
                         arruinar ? "fonteOn" : "fonteOff"
                     );
+
                 }
 
             });
@@ -179,15 +213,19 @@
         function atualizarStatusAAA() {
 
             if (statusAAA) {
+
                 statusAAA.textContent = modoAAA
                     ? "MODO AAA ATIVADO"
                     : "Modo AAA desativado";
+
             }
 
             if (botaoAAA) {
+
                 botaoAAA.textContent = modoAAA
                     ? "DESATIVAR MODO AAA"
                     : "ATIVAR MODO AAA";
+
             }
 
         }
@@ -201,6 +239,7 @@
                 if (!modoAAA) {
 
                     modoAAA = true;
+
                     atualizarAAA();
                     atualizarStatusAAA();
 
@@ -215,6 +254,7 @@
                     }
 
                     modoAAA = false;
+
                     atualizarAAA();
                     atualizarStatusAAA();
 
@@ -238,12 +278,16 @@
         function atualizarControleTamanho() {
 
             if (controleTamanho) {
+
                 controleTamanho.value = tamanhoLetras;
+
             }
 
             if (statusTamanho) {
+
                 statusTamanho.textContent =
                     tamanhoLetras + " px";
+
             }
 
         }
@@ -265,7 +309,7 @@
 
 
         // -------------------------
-        // TIRAR EFEITO
+        // TIRAR EFEITOS
         // -------------------------
 
         const botaoEfeito =
@@ -277,15 +321,19 @@
         function atualizarStatusEfeito() {
 
             if (statusEfeito) {
+
                 statusEfeito.textContent = tirarEfeito
-                    ? "Fundo giratório desativado"
-                    : "Fundo giratório ativado";
+                    ? "Efeitos visuais desativados"
+                    : "Efeitos visuais ativados";
+
             }
 
             if (botaoEfeito) {
+
                 botaoEfeito.textContent = tirarEfeito
-                    ? "ATIVAR EFEITO"
-                    : "TIRAR EFEITO";
+                    ? "ATIVAR EFEITOS"
+                    : "TIRAR EFEITOS";
+
             }
 
         }

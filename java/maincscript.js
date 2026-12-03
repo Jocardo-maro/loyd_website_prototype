@@ -64,30 +64,41 @@ botoes.forEach((botao, index) => {
 
 });
 
+
+// =========================
+// CONTROLE DOS EFEITOS
+// =========================
+
+function efeitosDesativados() {
+
+    return localStorage.getItem("losdevs-tirar-efeito") === "true";
+
+}
+
+
 // =========================
 // EFEITO DO BOTÃO PROJETOS
 // =========================
 
 const botaoProjetos = botoes[0];
 
-const tirarEfeito =
-    localStorage.getItem("losdevs-tirar-efeito") === "true";
-
 const efeito = document.createElement("div");
 
 efeito.className = "projetos-efeito";
 efeito.setAttribute("aria-hidden", "true");
 
-if (tirarEfeito) {
+if (efeitosDesativados()) {
     efeito.classList.add("sem-fundo-giratorio");
 }
 
 const fundoProjetos = document.createElement("img");
+
 fundoProjetos.src = "../projetoimag/lobackground.png";
 fundoProjetos.alt = "";
 fundoProjetos.className = "lo-background";
 
 const dispositivoProjetos = document.createElement("img");
+
 dispositivoProjetos.src = "../projetoimag/lodevice.png";
 dispositivoProjetos.alt = "";
 dispositivoProjetos.className = "lo-device";
@@ -100,93 +111,78 @@ document.body.appendChild(efeito);
 if (botaoProjetos) {
 
     botaoProjetos.addEventListener("mouseenter", function () {
+
+        efeito.classList.toggle(
+            "sem-fundo-giratorio",
+            efeitosDesativados()
+        );
+
         efeito.classList.add("ativo");
+
     });
 
     botaoProjetos.addEventListener("mouseleave", function () {
+
         efeito.classList.remove("ativo");
+
     });
 
 }
 
+
 // =========================
-// MODO AAA: IMAGENS
+// EFEITO DO BOTÃO CONFIGURAÇÕES
 // =========================
 
-if (localStorage.getItem("losdevs-aaa") === "true") {
+const botaoConfiguracoes = botoes[2];
 
-    document.documentElement.classList.add("modo-aaa");
+const efeitoConfiguracoes = document.createElement("div");
 
-    const tema = document.documentElement.dataset.theme || "night";
-    const sufixo = tema === "day" ? "d" : "n";
+efeitoConfiguracoes.className = "configuracoes-efeito";
+efeitoConfiguracoes.setAttribute("aria-hidden", "true");
 
-    // -------------------------
-    // CÍRCULOS DOS BOTÕES
-    // -------------------------
+const engrenagem = document.createElement("video");
 
-    const circulos = [
-        `circle1${sufixo}.png`,
-        `circle2${sufixo}.png`,
-        `circle3${sufixo}.png`
-    ];
+engrenagem.src = "../gif/gear_turn.mp4";
+engrenagem.className = "gear-turn";
 
-    botoes.forEach(botao => {
+engrenagem.muted = true;
+engrenagem.loop = true;
+engrenagem.playsInline = true;
+engrenagem.autoplay = false;
+engrenagem.preload = "none";
 
-        botao.classList.add("aaa-botao");
+efeitoConfiguracoes.appendChild(engrenagem);
 
-        const imagem = document.createElement("img");
-        const sorteio = Math.floor(Math.random() * circulos.length);
+document.body.appendChild(efeitoConfiguracoes);
 
-        imagem.src = `../triplea/${circulos[sorteio]}`;
-        imagem.classList.add("aaa-circulo");
-        imagem.alt = "";
+if (botaoConfiguracoes) {
 
-        botao.appendChild(imagem);
+    botaoConfiguracoes.addEventListener("mouseenter", function () {
+
+        if (efeitosDesativados()) {
+
+            efeitoConfiguracoes.classList.remove("ativo");
+            engrenagem.pause();
+
+            return;
+        }
+
+        efeitoConfiguracoes.classList.add("ativo");
+
+        const reproducao = engrenagem.play();
+
+        if (reproducao && typeof reproducao.catch === "function") {
+            reproducao.catch(function() {});
+        }
 
     });
 
-    // -------------------------
-    // IMAGEM CENTRAL
-    // -------------------------
+    botaoConfiguracoes.addEventListener("mouseleave", function () {
 
-    const imagensComuns = tema === "day"
-        ? [
-            "lostmecrapd.png",
-            "smile1d.png",
-            "arrow1d.png"
-        ]
-        : [
-            "lostmecrapn.png",
-            "smile1n.png",
-            "arrow1n.png",
-            "arrow2n.png"
-        ];
+        efeitoConfiguracoes.classList.remove("ativo");
+        engrenagem.pause();
 
-    const imagensRaras = [
-        "eye1nd.png",
-        "billynd.png"
-    ];
-
-    // As imagens raras têm peso menor no sorteio.
-
-    const opcoes = [
-        ...imagensComuns,
-        ...imagensComuns,
-        ...imagensComuns,
-        ...imagensComuns,
-        ...imagensComuns,
-        ...imagensRaras
-    ];
-
-    const imagemEscolhida =
-        opcoes[Math.floor(Math.random() * opcoes.length)];
-
-    const central = document.createElement("img");
-
-    central.src = `../triplea/${imagemEscolhida}`;
-    central.classList.add("aaa-central");
-    central.alt = "";
-
-    document.body.appendChild(central);
+    });
 
 }

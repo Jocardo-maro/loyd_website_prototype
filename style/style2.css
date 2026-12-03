@@ -364,3 +364,41 @@ html:not(.modo-aaa) .aaa-circulo,
 html:not(.modo-aaa) .aaa-central {
     display: none;
 }
+
+
+/* =========================
+   EFEITO DAS CONFIGURAÇÕES
+========================= */
+
+.configuracoes-efeito {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    pointer-events: none;
+    z-index: 0;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.configuracoes-efeito.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.gear-turn {
+    width: min(100vw, 11100px);
+    height: min(100vh, 9010px);
+
+    object-fit: contain;
+}
+
